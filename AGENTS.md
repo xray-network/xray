@@ -33,9 +33,6 @@ root install.
 | `cpp/` | XRAY/Cardano Lib | C++ projects. `xray-cardano-lib/` is an unmaintained concept. | Concept |
 | `wiki/` | XRAY Libs wiki | One Rspress site for XRAY/JS and Cardano Lib at wiki.xraynetwork.io/xray-libs/. | Active |
 
-Mini apps, Graph services, the wiki hub, and the CDN live in their own repositories
-(`xray-network/xray-mini-app-*`, `xray-network/xray-wiki`, `xray-network/cdn`). See the README.
-
 ## Dependencies
 
 ```
@@ -50,9 +47,6 @@ js/xray-cardano-lib-* ──▶ js/xray-js-cardano ──▶ js/xray-js ──�
 
 - **Mini App Bridge (mini app side):** `js/xray-js-mini-app-bridge/`: `README-PLATFORM.md`,
   `README-CARDANO.md`, `README-CARDANO-CIP30.md`.
-- **Graph infrastructure and start order:** the `xray-network/xray-mini-app-graph-services` repository.
-- **New mini app:** start from the standalone template repository
-  `xray-network/xray-mini-app-template-react` (not in this repository).
 
 ## Search
 
