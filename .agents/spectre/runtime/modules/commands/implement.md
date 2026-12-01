@@ -1,0 +1,116 @@
+<!-- Generated from SPECTRE-PROTOCOL.md; do not edit. -->
+Protocol-Version: 1.0.0
+Source-SHA256: 5a90409736ecc8357b3a4e93530fffd94c8c008bcc3ed48a16351b450eb046a7
+
+## 6. Evidence modes and inputs
+
+Every instruction declares exactly one evidence mode:
+
+| Mode | Normative inputs |
+| --- | --- |
+| `DIRECT` | One or more immutable numbered provider snapshots and their resolved artifacts. |
+| `DERIVED` | One or more `ACCEPTED` implementation results. |
+| `HYBRID` | Provider evidence and `ACCEPTED` implementation results. |
+| `LOCAL` | Repository requirements and owned source only. |
+
+Every normative input must be an explicit row in the instruction's input table. Input kinds are
+`PROVIDER`, `IMPLEMENTATION_RESULT`, and `LOCAL`.
+
+- A derived input is valid only while its decision row, live or archived, is `ACCEPTED` and the
+  linked result matches the implementation ID. Archiving never revokes acceptance or requires
+  rewriting the consuming instruction: the input resolves by its qualified ID (history.md).
+- A provider input names an immutable numbered snapshot using the pin format and resolution rules
+  in `providers.md`. A provider root, latest alias, branch, tag or `HEAD` alone is not an input pin.
+- A local input names an exact tracked path, requirement, decision, or human-approved statement.
+- Every input resolves inside the installation boundary (§3). A derived input is a result of this
+  installation; anything from another project, including a sibling in the same monorepo, is a
+  provider input.
+- An accepted result exports a semantic contract. It does not authorize copying source, private
+  internals, dependencies, licenses, or nominal types from another target.
+- Do not silently fetch, refresh, substitute, or broaden a declared input during implementation.
+  A material input change requires a new or revised non-terminal instruction.
+
+### Declared source relocation
+
+An instruction that moves its owned source directory must declare old/new target paths and affected
+LOCAL source-input moves/removals in its change table. Before source work, resolve ownership under
+references.md. After the actual move, publish the verified current Targets Path with the
+result and ledger update (publication.md), including honest partial results
+when tests fail after a completed move. This bookkeeping is included in the authorized relocation;
+do not require a second path-update permission or leave the Targets row pointing at an absent folder.
+
+The instruction's Target-Path remains its planning-time snapshot. Explicitly consumed LOCAL owned
+source paths moved/deleted by that change may be historical afterward when their Change IDs and
+old/new dispositions are recorded in the result. Validate the declared outcome/new paths rather
+than requiring deleted source to reappear. This exception never applies to provider pins, evidence,
+SPECTRE record links or accepted-result dependencies. Unexpected missing inputs still block work
+and require an explicit revision. If a partial move leaves ownership ambiguous, preserve edits,
+record the blocker, and resolve it before claiming a valid binding or REVIEW completion.
+
+Follow the instruction's declared compatibility contract. Preserve published consumers where
+required; remove obsolete paths only when the bounded objective authorizes it. Never add
+speculative compatibility layers or silently break the declared public interface. Engineering style
+and design choices come from repository guidance, not from this protocol.
+
+For `Spectre implement <record>`, a selected batch or compound-queue item, or an implementation
+continuation authorized under §1, complete this workflow for one record:
+
+1. Require one matching active `PLANNED` row and instruction. Refuse missing, duplicate,
+   terminal, or mismatched identities, and an instruction that does not satisfy the installed
+   protocol's instruction format, including one an upgrade marked for revision; it needs `revise`
+   first. A previously recorded blocker must be resolved before dependent source work. Recheck required accepted inputs and provider integrity.
+2. Read the complete instruction, every declared input, any existing partial result, target
+   source/tests, and current repository guidance. Inspect existing changes before editing.
+3. Implement only the bounded objective from declared inputs. Preserve ownership and exclusions,
+   and apply the compatibility rule above. If some or all source work already exists, reconcile
+   it against the instruction, preserve unrelated human edits, and implement only missing work.
+   Never redo correct code merely to manufacture an implementation history.
+4. Run every required validation command plus relevant repository completion checks. Record actual
+   outcomes against the current changes; never invent earlier runs or assume existing code passes.
+5. Create exactly one matching result, or update that record's existing non-terminal partial result.
+   Give every required Change ID one disposition: `IMPLEMENTED`, `PARTIAL`, `NOT-IMPLEMENTED`, or
+   `SUPERSEDED`. Record actual inputs, paths changed, checks, deviations, and remaining review.
+6. Move the ledger row to `REVIEW` only when the bounded objective and required checks are complete
+   and the matching result exists. Write the result first and the `REVIEW` row last
+   (publication.md) as part of this item, validate
+   their IDs, links, Change IDs and state, confirm every reference in the result stays inside the
+   installation boundary (§3) and resolves, and verify the files before reporting completion.
+7. On failure or interruption, preserve the existing work, record a partial result and the actual
+   failed/not-run checks and blocker, and leave the row `PLANNED` with that reason and result link.
+   Do not claim review-readiness or roll back unrelated work. If record writes themselves fail,
+   stop and report the exact inconsistency; never continue source implementation with stale tracking.
+   A required failure counts as completion only when the instruction explicitly defines it as
+   expected validation evidence and its objective is otherwise complete.
+
+### Sequential batch execution
+
+1. Resolve the entire fixed set and order using §1 before source mutation. Verify each identity,
+   instruction and state; reject duplicates, missing IDs and ineligible explicit selections.
+   Check declared acceptance gates; batch order never makes a REVIEW result ACCEPTED.
+2. Run the complete single-record workflow above for each item sequentially. Do not begin the next
+   item until the current item's result, required validation and `REVIEW` row agree. No separate
+   permission is needed between items already authorized. Independent items do not require human
+   acceptance of the preceding item merely because they share a batch.
+3. Stop the batch at the first blocker, failed required check, conflicting edit, or unresolved
+   acceptance gate. Preserve completed items in `REVIEW`; record the current item's actual progress
+   and leave unstarted items unchanged. Report the blocker and the exact remaining IDs. Never
+   silently skip a failed item, widen scope, or mark the whole batch complete.
+4. On a continuation authorized under §1 for this same bound batch, reconcile its IDs
+   with the ledger and existing changes. Validate records already completed in `REVIEW` and do not
+   implement them again.
+   Human-decided terminal items remain immutable; verify and report them without reopening them.
+   Resume eligible PLANNED work after its blockers are resolved. A new request explicitly selecting
+   REVIEW work is still a revision and requires `revise`; inconsistent records block continuation.
+5. Before the final report, check every selected record against its actual outcome. Report IDs in
+   REVIEW, already completed/decided items, blocked work and unstarted work separately, with result
+   links and validation evidence. No item may be reported implemented while its row is PLANNED or
+   its result is missing. Provider captures and other excluded follow-ups stay explicitly separate.
+
+Implementation commands:
+
+```text
+Spectre implement <record>
+Spectre implement --batch typescript/0025..0029
+Spectre implement --batch repository/0002, repository/0003, typescript/0025
+Spectre implement the plans just listed one by one
+```

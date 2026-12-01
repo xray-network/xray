@@ -1,0 +1,16 @@
+{
+  "extends": "../tsconfig.cardano.json",
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist/esm",
+    "tsBuildInfoFile": "dist/runtime.esm.tsbuildinfo"
+  },
+  "include": ["src/**/*.ts"],
+  "references": [
+    { "path": "../xray-cardano-lib-core" },
+    { "path": "../xray-cardano-lib-crypto" },
+    { "path": "../xray-cardano-lib-chain" },
+    { "path": "../xray-cardano-lib-cip" },
+    { "path": "../xray-cardano-lib-plutus" }
+  ]
+}

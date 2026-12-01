@@ -1,0 +1,40 @@
+{
+  "name": "@xray-network/xray-js-workspace",
+  "version": "0.0.0",
+  "license": "MIT",
+  "private": true,
+  "packageManager": "npm@10.8.2",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "workspaces": [
+    "xray-cardano-lib-core",
+    "xray-cardano-lib-crypto",
+    "xray-cardano-lib-chain",
+    "xray-cardano-lib-cip",
+    "xray-cardano-lib-plutus",
+    "xray-cardano-lib",
+    "xray-js-cardano",
+    "xray-js-mini-app-bridge",
+    "xray-js"
+  ],
+  "scripts": {
+    "build": "tsc -b && npm run build:sdk",
+    "test": "npm run build && npm run test:built",
+    "test:integration": "npm run build && npm run test:integration --workspaces --if-present",
+    "typecheck": "npm run build && npm run typecheck --workspaces --if-present",
+    "lint": "tsc -b && node --test xray-cardano-lib-crypto/test/dependency-policy.test.mjs xray-cardano-lib/test/browser-package.test.mjs",
+    "check": "npm run typecheck && npm run test:built && node xray-cardano-lib/test/pack-smoke.mjs",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "clean": "tsc -b --clean && npm run clean --workspaces --if-present",
+    "build:sdk": "npm run build --workspace=xray-js-cardano --workspace=xray-js-mini-app-bridge --workspace=xray-js",
+    "test:built": "node tools/run-tests.mjs && npm run test --workspaces --if-present",
+    "pack:smoke": "npm run build && node xray-cardano-lib/test/pack-smoke.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "prettier": "3.9.6",
+    "typescript": "5.9.3"
+  }
+}

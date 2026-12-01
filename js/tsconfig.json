@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./xray-cardano-lib-core" },
+    { "path": "./xray-cardano-lib-crypto" },
+    { "path": "./xray-cardano-lib-chain" },
+    { "path": "./xray-cardano-lib-cip" },
+    { "path": "./xray-cardano-lib-plutus" },
+    { "path": "./xray-cardano-lib" }
+  ]
+}
