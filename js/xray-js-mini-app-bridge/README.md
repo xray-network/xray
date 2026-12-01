@@ -205,7 +205,7 @@ CIP-30 uses this envelope internally but its public wallet API returns standard 
 - [Platform v1](./README-PLATFORM.md)
 - [Native Cardano v1](./README-CARDANO.md)
 - [Cardano CIP-30 v1](./README-CARDANO-CIP30.md)
-- [Aggregate SDK](https://github.com/xray-network/xray/blob/main/js/xray-js/README.md)
+- [Aggregate SDK](https://github.com/xray-network/xray-libs/blob/main/js/xray-js/README.md)
 
 ## Use without installing the SDK
 

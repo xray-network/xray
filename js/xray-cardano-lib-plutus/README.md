@@ -115,8 +115,8 @@ npm --prefix js run check
 
 ## Documentation
 
-See the [TypeScript package overview](https://github.com/xray-network/xray/blob/main/js/README.md) and
-[architecture decisions](https://github.com/xray-network/xray/tree/main/wiki/src/adr).
+See the [TypeScript package overview](https://github.com/xray-network/xray-libs/blob/main/js/README.md) and
+[architecture decisions](https://github.com/xray-network/xray-libs/tree/main/wiki/src/adr).
 
 ## License
 

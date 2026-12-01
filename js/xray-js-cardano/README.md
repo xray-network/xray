@@ -136,8 +136,8 @@ source control. Browser-wallet accounts let the wallet own signing and approval.
 
 ## Documentation and development
 
-See the [SDK overview](https://github.com/xray-network/xray/blob/main/js/xray-js/README.md) and
-[source and tests](https://github.com/xray-network/xray/tree/main/js/xray-js-cardano).
+See the [SDK overview](https://github.com/xray-network/xray-libs/blob/main/js/xray-js/README.md) and
+[source and tests](https://github.com/xray-network/xray-libs/tree/main/js/xray-js-cardano).
 From a repository checkout, build the linked Cardano library first, then run `npm run check`
 at the SDK repository root to build, test, and typecheck all SDK packages.
 

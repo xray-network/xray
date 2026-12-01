@@ -50,12 +50,12 @@ The aggregate re-exports its owning libraries. You can instead install
 
 ## Documentation
 
-- [Cardano application SDK](https://github.com/xray-network/xray/blob/main/js/xray-js-cardano/README.md)
-- [Low-level Cardano library](https://github.com/xray-network/xray/blob/main/js/xray-cardano-lib/README.md)
-- [Mini App Bridge](https://github.com/xray-network/xray/blob/main/js/xray-js-mini-app-bridge/README.md)
-- [Platform v1](https://github.com/xray-network/xray/blob/main/js/xray-js-mini-app-bridge/README-PLATFORM.md)
-- [Native Cardano v1](https://github.com/xray-network/xray/blob/main/js/xray-js-mini-app-bridge/README-CARDANO.md)
-- [Cardano CIP-30 v1](https://github.com/xray-network/xray/blob/main/js/xray-js-mini-app-bridge/README-CARDANO-CIP30.md)
+- [Cardano application SDK](https://github.com/xray-network/xray-libs/blob/main/js/xray-js-cardano/README.md)
+- [Low-level Cardano library](https://github.com/xray-network/xray-libs/blob/main/js/xray-cardano-lib/README.md)
+- [Mini App Bridge](https://github.com/xray-network/xray-libs/blob/main/js/xray-js-mini-app-bridge/README.md)
+- [Platform v1](https://github.com/xray-network/xray-libs/blob/main/js/xray-js-mini-app-bridge/README-PLATFORM.md)
+- [Native Cardano v1](https://github.com/xray-network/xray-libs/blob/main/js/xray-js-mini-app-bridge/README-CARDANO.md)
+- [Cardano CIP-30 v1](https://github.com/xray-network/xray-libs/blob/main/js/xray-js-mini-app-bridge/README-CARDANO-CIP30.md)
 
 ## Development
 

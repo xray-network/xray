@@ -31,18 +31,10 @@ root install.
 | --- | --- | --- | --- |
 | `js/` | XRAY/JS and XRAY/Cardano Lib | One npm workspace with flat package folders for the SDK, Cardano protocol libraries, and the Mini App Bridge. | Active |
 | `cpp/` | XRAY/Cardano Lib | C++ projects. `xray-cardano-lib/` is an unmaintained concept. | Concept |
-| `docs/` | Library documentation | Independent Rspress sites for XRAY/JS and XRAY/Cardano Lib. | Active |
-| `mini-app-graph-services/` | XRAY/Graph | Docker services behind Graph: cardano-node, db-sync, ogmios, postgres, koios-tiny + TS client, kubo, traefik. | Active |
 | `wiki/` | XRAY Libs wiki | One Rspress site for XRAY/JS and Cardano Lib at wiki.xraynetwork.io/xray-libs/. | Active |
-| `cdn/` | — | Static assets and fonts, Cloudflare. | Active |
-| `homepage/` | — | README only. | Placeholder |
-| `foundation/` | — | README only. | Placeholder |
-| `mini-app-builder/` | XRAY/Builder | Connects a developer's dev server to the XRAY SDK. | Active |
-| `mini-app-cardano-wallet/` | Mini app | Wallet. | Active |
-| `mini-app-cardano-assets/` | Mini app | Assets. | Active |
-| `mini-app-cardano-transactions/` | Mini app | Transactions; `npm run dev:example` works without a host. | Active |
-| `mini-app-stake/` | Mini app | Early code, uses yarn. | Early |
-| `mini-app-ai/`, `mini-app-cardano-explorer/`, `mini-app-governance/`, `mini-app-launchpad/`, `mini-app-minterr/`, `mini-app-swap/` | Mini apps | README only. | Placeholder |
+
+Mini apps, Graph services, the wiki hub, and the CDN live in their own repositories
+(`xray-network/xray-mini-app-*`, `xray-network/xray-wiki`, `xray-network/cdn`). See the README.
 
 ## Dependencies
 
@@ -58,7 +50,7 @@ js/xray-cardano-lib-* ──▶ js/xray-js-cardano ──▶ js/xray-js ──�
 
 - **Mini App Bridge (mini app side):** `js/xray-js-mini-app-bridge/`: `README-PLATFORM.md`,
   `README-CARDANO.md`, `README-CARDANO-CIP30.md`.
-- **Graph infrastructure and start order:** `mini-app-graph-services/README.md`.
+- **Graph infrastructure and start order:** the `xray-network/xray-mini-app-graph-services` repository.
 - **New mini app:** start from the standalone template repository
   `xray-network/xray-mini-app-template-react` (not in this repository).
 

@@ -147,7 +147,7 @@ models, schemas, and JSON contracts live under `src/era/shared/`. The runtime va
 fields, discriminators, nested choices, bounds, tagged sets, governance structures, and block
 collection invariants while preserving accepted noncanonical CBOR bytes. Captured CDDL is
 comparison and conformance evidence rather than an automatic emitter. Chain tests live in
-[the package tests](https://github.com/xray-network/xray/tree/main/js/xray-cardano-lib-chain/test).
+[the package tests](https://github.com/xray-network/xray-libs/tree/main/js/xray-cardano-lib-chain/test).
 
 ## Development
 
@@ -162,13 +162,13 @@ npm --prefix js run check
 `npm --prefix js run check` validates captured input provenance, package boundaries, focused codec and
 historical-vector tests, security checks, and packed ESM consumers.
 
-See [ADR 0002](https://github.com/xray-network/xray/blob/main/wiki/src/adr/typescript/0002-cryptography-dependency-policy.md) for the security policy and
+See [ADR 0002](https://github.com/xray-network/xray-libs/blob/main/wiki/src/adr/typescript/0002-cryptography-dependency-policy.md) for the security policy and
 vulnerability reporting.
 
 ## Documentation
 
-See the [TypeScript package overview](https://github.com/xray-network/xray/blob/main/js/README.md) and
-[architecture decisions](https://github.com/xray-network/xray/tree/main/wiki/src/adr).
+See the [TypeScript package overview](https://github.com/xray-network/xray-libs/blob/main/js/README.md) and
+[architecture decisions](https://github.com/xray-network/xray-libs/tree/main/wiki/src/adr).
 
 ## License
 

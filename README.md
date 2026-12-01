@@ -10,36 +10,36 @@ under their language folder. Each workspace owns its build and releases.
 | JavaScript | XRAY SDK, Cardano protocol libraries, and the Mini App Bridge | [`js/`](js/) |
 | C++ | Cardano protocol library concept | [`cpp/xray-cardano-lib/`](cpp/xray-cardano-lib/) |
 | XRAY Libs wiki | Unified documentation for XRAY/JS and Cardano Lib | [`wiki/`](wiki/) |
-| XRAY/Graph | Blockchain data services: Cardano node, db-sync, Ogmios, Koios, IPFS | [`mini-app-graph-services/`](mini-app-graph-services/) |
-| XRAY CDN | Static assets, fonts, and data files | [`cdn/`](cdn/) |
-| XRAY/Network homepage | Homepage | [`homepage/`](homepage/) |
-| XRAY/Foundation | Foundation | [`foundation/`](foundation/) |
 
-## Mini apps
+## Related repositories
 
-Mini apps run inside XRAY hosts through the Mini App Bridge in XRAY/JS.
+Mini apps, services, and sites live in their own repositories in the
+[xray-network](https://github.com/xray-network) organization.
 
-| Mini app | What it is | Folder |
-| --- | --- | --- |
-| XRAY/Builder | Connects a developer's local dev server to the XRAY SDK | [`mini-app-builder/`](mini-app-builder/) |
-| Cardano Wallet | Cardano wallet | [`mini-app-cardano-wallet/`](mini-app-cardano-wallet/) |
-| Cardano Assets | Assets of the connected Cardano account | [`mini-app-cardano-assets/`](mini-app-cardano-assets/) |
-| Cardano Transactions | Transactions of the connected Cardano account | [`mini-app-cardano-transactions/`](mini-app-cardano-transactions/) |
-| Cardano Explorer | Cardano explorer | [`mini-app-cardano-explorer/`](mini-app-cardano-explorer/) |
-| Stake | Staking | [`mini-app-stake/`](mini-app-stake/) |
-| AI | AI | [`mini-app-ai/`](mini-app-ai/) |
-| Governance | Governance | [`mini-app-governance/`](mini-app-governance/) |
-| Launchpad | Launchpad | [`mini-app-launchpad/`](mini-app-launchpad/) |
-| Minterr | Minterr | [`mini-app-minterr/`](mini-app-minterr/) |
-| Swap | Swap | [`mini-app-swap/`](mini-app-swap/) |
+| Repository | What it is |
+| --- | --- |
+| [`xray-mini-app-template-react`](https://github.com/xray-network/xray-mini-app-template-react) | Template for new mini apps |
+| [`xray-mini-app-builder`](https://github.com/xray-network/xray-mini-app-builder) | Connects a developer's local dev server to the XRAY SDK |
+| [`xray-mini-app-cardano-wallet`](https://github.com/xray-network/xray-mini-app-cardano-wallet) | Cardano wallet |
+| [`xray-mini-app-cardano-assets`](https://github.com/xray-network/xray-mini-app-cardano-assets) | Assets of the connected Cardano account |
+| [`xray-mini-app-cardano-transactions`](https://github.com/xray-network/xray-mini-app-cardano-transactions) | Transactions of the connected Cardano account |
+| [`xray-mini-app-cardano-explorer`](https://github.com/xray-network/xray-mini-app-cardano-explorer) | Cardano explorer |
+| [`xray-mini-app-stake`](https://github.com/xray-network/xray-mini-app-stake) | Staking |
+| [`xray-mini-app-ai`](https://github.com/xray-network/xray-mini-app-ai) | AI |
+| [`xray-mini-app-governance`](https://github.com/xray-network/xray-mini-app-governance) | Governance |
+| [`xray-mini-app-launchpad`](https://github.com/xray-network/xray-mini-app-launchpad) | Launchpad |
+| [`xray-mini-app-minterr`](https://github.com/xray-network/xray-mini-app-minterr) | Minting |
+| [`xray-mini-app-swap`](https://github.com/xray-network/xray-mini-app-swap) | Swap |
+| [`xray-mini-app-graph-services`](https://github.com/xray-network/xray-mini-app-graph-services) | XRAY/Graph data services: Cardano node, db-sync, Ogmios, Koios, IPFS |
+| [`xray-wiki`](https://github.com/xray-network/xray-wiki) | Wiki hub at wiki.xraynetwork.io |
+| [`cdn`](https://github.com/xray-network/cdn) | Static assets, fonts, and data files at cdn.xraynetwork.io |
 
 ## Development
 
 To work on a project, open its folder and follow its README. There is no root install or build.
 
-After cloning, fetch the Graph submodule with `git submodule update --init`. Projects that link the
-SDK locally need it built first. Run `npm ci` and `npm run build` from `js/` to build both the
-Cardano protocol packages and the SDK.
+Projects that link the SDK locally need it built first. Run `npm ci` and `npm run build` from
+`js/` to build both the Cardano protocol packages and the SDK.
 
 Contributors and coding agents: see [`AGENTS.md`](AGENTS.md).
 
